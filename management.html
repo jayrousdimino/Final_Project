@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>People Segregating Waste | EcoGuide</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: white;
+            color: #354435;
+        }
+
+        /* HEADER */
+        .site-header {
+            background: white;
+            border-bottom: 1px solid #d7e5d7;
+        }
+
+        .header-inner {
+            max-width: 1120px;
+            min-height: 77px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 12px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #17602d;
+            text-decoration: none;
+            font-size: 26px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .brand-mark {
+            font-size: 30px;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 18px;
+        }
+
+        .main-nav > a,
+        .nav-more summary {
+            color: #172317;
+            text-decoration: none;
+            font-size: 12px;
+            white-space: nowrap;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .main-nav a:hover,
+        .nav-more summary:hover {
+            color: #16813b;
+        }
+
+        .nav-more {
+            position: relative;
+        }
+
+        .nav-dropdown {
+            position: absolute;
+            top: 25px;
+            right: 0;
+            z-index: 10;
+            min-width: 190px;
+            padding: 10px;
+            background: white;
+            border: 1px solid #c9ddca;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .nav-dropdown a {
+            display: block;
+            padding: 9px;
+            color: #17602d;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        /* MAIN CONTENT */
+        .section {
+            min-height: 618px;
+            padding: 65px 20px 70px;
+            background: white;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: auto;
+        }
+
+        .section-heading {
+            margin-bottom: 17px;
+            text-align: center;
+            color: #17602d;
+            font-size: 34px;
+        }
+
+        .section-intro {
+            text-align: center;
+            color: #526052;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* PHOTO GRID */
+        .management-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .management-card {
+            overflow: hidden;
+            background: #fbfdfb;
+            border: 1px solid #c9ddca;
+            border-radius: 11px;
+            box-shadow: 0 4px 12px rgba(30, 70, 40, 0.05);
+        }
+
+        .management-card img {
+            display: block;
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-caption {
+            padding: 18px 22px 22px;
+        }
+
+        .card-caption h2 {
+            margin-bottom: 9px;
+            color: #17602d;
+            font-size: 19px;
+        }
+
+        .card-caption p {
+            color: #465348;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        .site-footer {
+            width: 100%;
+            background: #174d26;
+            color: white;
+        }
+
+        .footer-inner {
+            max-width: 1120px;
+            min-height: 62px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 18px 0;
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-inner p {
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1150px) {
+            .header-inner,
+            .footer-inner {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .main-nav {
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .header-inner {
+                flex-direction: column;
+                padding: 18px;
+            }
+
+            .main-nav {
+                justify-content: center;
+            }
+
+            .management-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-inner">
+
+            <a href="index.html" class="brand">
+                <span class="brand-mark">🌱</span>
+                <span>EcoGuide</span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="index.html">HOME</a>
+                <a href="about.html">ABOUT US</a>
+                <a href="categories.html">WASTE CATEGORIES</a>
+                <a href="guide.html">RECYCLING GUIDE</a>
+                <a href="locations.html">LOCATIONS</a>
+                <a href="tips.html">ECO TIPS</a>
+                <a href="management.html">MANAGEMENT </a>
+                <a href="faq.html">FAQ</a>
+                <a href="contact.html">CONTACT US</a>
+
+                <details class="nav-more">
+                    <summary>MORE ▾</summary>
+                    <div class="nav-dropdown">
+                        <a href="composting.html">COMPOSTING</a>
+                        <a href="plastics.html">PLASTICS GUIDE</a>
+                        <a href="hazardous.html">HAZARDOUS WASTE</a>
+                        <a href="reduce-reuse.html">REDUCE &amp; REUSE</a>
+                        <a href="glossary.html">GLOSSARY</a>
+                        <a href="schedule.html">COLLECTION SCHEDULE</a>
+                    </div>
+                </details>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <section class="section">
+            <div class="container">
+
+                <h1 class="section-heading">
+                    People Practicing Proper Waste Segregation
+                </h1>
+
+                <p class="section-intro">
+                    See how families and communities properly separate
+                    their waste to help protect the environment.
+                </p>
+
+                <div class="management-grid">
+
+                    <!-- PHOTO 1 -->
+                    <article class="management-card">
+                        <img
+                            src="https://thumbs.wbm.im/pw/medium/2c19643b866583e809f4a7b9d1ba2864.jpg"
+                            alt="Three women sorting household waste into recycling bins"
+                            loading="lazy">
+
+                        <div class="card-caption">
+                            <h2>Household Waste Segregation</h2>
+                            <p>
+                                Family and community members separate plastic
+                                bottles and other household waste into
+                                designated containers.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- PHOTO 2 -->
+                    <article class="management-card">
+                        <img
+                            src="https://examples.tely.ai/content/images/2025/05/4-steps-to-navigate-the-newton-ma-recycle-center-effectively-1.jpg"
+                            alt="People sorting recyclable materials into bins"
+                            loading="lazy">
+
+                        <div class="card-caption">
+                            <h2>Community Recycling</h2>
+                            <p>
+                                Volunteers place recyclable materials such
+                                as plastic, paper, and containers into
+                                their proper collection bins.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- PHOTO 3 -->
+                    <article class="management-card">
+                        <img
+                            src="https://www.webpulsefoundation.org/uploaded-files/category/images/environment-protection-%284%29-060216.jpeg"
+                            alt="Community volunteers separating plastic and organic waste"
+                            loading="lazy">
+
+                        <div class="card-caption">
+                            <h2>Separating Biodegradable Waste</h2>
+                            <p>
+                                People separate food scraps and organic
+                                materials from recyclable waste to make
+                                proper composting possible.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- PHOTO 4 -->
+                    <article class="management-card">
+                        <img
+                            src="https://lirp.cdn-website.com/e68e943b/dms3rep/multi/opt/1778178860109-1_1-5qG-1920w.png"
+                            alt="Workers sorting recyclable materials into different bins"
+                            loading="lazy">
+
+                        <div class="card-caption">
+                            <h2>Sorting Recyclable Materials</h2>
+                            <p>
+                                People organize plastic bottles, paper,
+                                and metal containers into separate
+                                recycling bins.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- PHOTO 5 -->
+                    <article class="management-card">
+                        <img
+                            src="https://rri-portal-app-assets.obs.ap-southeast-4.myhuaweicloud.com/upload/berita/image/kendari/1774794965731356_83ed6daa7f_berita_kendari.webp"
+                            alt="People separating bottles, food scraps, and paper"
+                            loading="lazy">
+
+                        <div class="card-caption">
+                            <h2>Proper Waste Sorting at Home</h2>
+                            <p>
+                                People use separate containers to organize
+                                bottles, food scraps, and other household
+                                materials.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- PHOTO 6 -->
+                    <article class="management-card">
+                        <img
+                            src="https://earthful.org/wp-content/uploads/2022/11/Guwahati-Refinery-Township-Sector-1.jpg"
+                            alt="Community members participating in a waste segregation activity"
+                            loading="lazy">
+
+                        <div class="card-caption">
+                            <h2>Community Waste Segregation Drive</h2>
+                            <p>
+                                Community volunteers work together to
+                                collect and separate waste using
+                                designated containers.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+
+            <div class="footer-links">
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="categories.html">Waste Categories</a>
+                <a href="guide.html">Recycling Guide</a>
+            </div>
+
+            <p>
+                © 2026 EcoGuide. All rights reserved. DiminoJayrous
+            </p>
+
+        </div>
+    </footer>
+
+</body>
+</html>

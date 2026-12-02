@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoGuide helps communities learn about waste segregation, recycling, and responsible waste disposal.">
+  <title>Recycling Locations | EcoGuide – Local Waste &amp; Recycling Guide</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* BIGGER MAP DESIGN */
+    .location-layout {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .map-embed {
+      width: 100%;
+      height: 720px;
+      border: 1px solid #B7CDB9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #EDF3ED;
+    }
+
+    .map-embed iframe {
+      width: 100%;
+      height: 675px;
+      display: block;
+      border: none;
+    }
+
+    .map-link {
+      display: block;
+      padding: 10px;
+      text-align: center;
+      background: #E8F5E9;
+      color: #1B5E20;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .location-list {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      max-height: 720px;
+      overflow-y: auto;
+    }
+
+    .location-card {
+      padding: 17px;
+    }
+
+    .view-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 14px;
+      background: #2E7D32;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .view-btn:hover {
+      background: #1B5E20;
+    }
+
+    /* TABLET AND MOBILE */
+    @media (max-width: 900px) {
+      .location-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .map-embed {
+        height: 550px;
+      }
+
+      .map-embed iframe {
+        height: 505px;
+      }
+
+      .location-list {
+        max-height: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .map-embed {
+        height: 420px;
+      }
+
+      .map-embed iframe {
+        height: 375px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="EcoGuide home">
+        <span class="brand-mark" aria-hidden="true">🌱</span>
+        <span>EcoGuide</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT US</a>
+        <a href="categories.html">WASTE CATEGORIES</a>
+        <a href="guide.html">RECYCLING GUIDE</a>
+        <a href="locations.html" aria-current="page">LOCATIONS</a>
+        <a href="tips.html">ECO TIPS</a>
+        <a href="management.html">MANAGEMENT</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">CONTACT US</a>
+
+        <details class="nav-more">
+          <summary>MORE ▾</summary>
+          <div class="nav-dropdown">
+            <a href="composting.html">COMPOSTING</a>
+            <a href="plastics.html">PLASTICS GUIDE</a>
+            <a href="hazardous.html">HAZARDOUS WASTE</a>
+            <a href="reduce-reuse.html">REDUCE &amp; REUSE</a>
+            <a href="glossary.html">GLOSSARY</a>
+            <a href="schedule.html">COLLECTION SCHEDULE</a>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="locations">
+      <div class="container">
+
+        <h2 class="section-heading">Recycling Locations in Baguio City</h2>
+
+        <p class="section-intro">
+          Find recycling centers and waste disposal facilities around Baguio City, Benguet, Philippines.
+        </p>
+
+        <form action="#locations" class="location-search" method="get">
+          <label class="visually-hidden" for="place-search">
+            Enter a barangay or location
+          </label>
+
+          <input
+            id="place-search"
+            name="location"
+            placeholder="Search location or barangay..."
+            type="search">
+
+          <label class="visually-hidden" for="waste-type">
+            Choose a facility type
+          </label>
+
+          <select id="waste-type" name="type">
+            <option value="all">All Types</option>
+            <option value="recycling">Recycling Center</option>
+            <option value="mrf">Materials Recovery Facility</option>
+            <option value="hazardous">Hazardous Waste Facility</option>
+          </select>
+
+          <button class="button" type="submit">Search</button>
+        </form>
+
+        <div class="location-layout">
+
+          <!-- BIGGER MAP -->
+          <div class="map-embed">
+            <iframe
+              name="map-frame"
+              title="Map of Baguio City"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=120.54%2C16.38%2C120.64%2C16.44&layer=mapnik&marker=16.4023%2C120.5960"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+
+            <a class="map-link"
+               target="_blank"
+               rel="noopener"
+               href="https://www.openstreetmap.org/#map=14/16.4023/120.5960">
+              View Larger Map
+            </a>
+          </div>
+
+          <!-- LOCATION LIST -->
+          <div class="location-list">
+
+            <article class="location-card">
+              <h3>📍 Bakakeng Central MRF</h3>
+              <p><strong>Address:</strong> Bakakeng Central, Baguio City</p>
+              <p><strong>Type:</strong> Materials Recovery Facility</p>
+              <a class="view-btn" target="map-frame"
+                 href="https://www.openstreetmap.org/export/embed.html?bbox=120.5620%2C16.3740%2C120.5860%2C16.3900&layer=mapnik&marker=16.3820%2C120.5740">
+                View on Map
+              </a>
+            </article>
+
+            <article class="location-card">
+              <h3>📍 Guisad Central MRF</h3>
+              <p><strong>Address:</strong> Guisad Central, Baguio City</p>
+              <p><strong>Type:</strong> Materials Recovery Facility</p>
+              <a class="view-btn" target="map-frame"
+                 href="https://www.openstreetmap.org/export/embed.html?bbox=120.5750%2C16.4070%2C120.5990%2C16.4230&layer=mapnik&marker=16.4150%2C120.5870">
+                View on Map
+              </a>
+            </article>
+
+            <article class="location-card">
+              <h3>📍 Gibraltar MRF</h3>
+              <p><strong>Address:</strong> Gibraltar, Baguio City</p>
+              <p><strong>Type:</strong> Materials Recovery Facility</p>
+              <a class="view-btn" target="map-frame"
+                 href="https://www.openstreetmap.org/export/embed.html?bbox=120.5880%2C16.4170%2C120.6120%2C16.4330&layer=mapnik&marker=16.4250%2C120.6000">
+                View on Map
+              </a>
+            </article>
+
+            <article class="location-card">
+              <h3>📍 Irisan Recycling Center</h3>
+              <p><strong>Address:</strong> Irisan, Baguio City</p>
+              <p><strong>Type:</strong> Recycling Center</p>
+              <a class="view-btn" target="map-frame"
+                 href="https://www.openstreetmap.org/export/embed.html?bbox=120.5500%2C16.4210%2C120.5740%2C16.4370&layer=mapnik&marker=16.4290%2C120.5620">
+                View on Map
+              </a>
+            </article>
+
+            <article class="location-card">
+              <h3>⚠️ Pacdal Hazardous Waste Drop-off</h3>
+              <p><strong>Address:</strong> Pacdal, Baguio City</p>
+              <p
